@@ -12,6 +12,7 @@ The script converts to JPEG, max 1600px on the long side.
 |---|---|---|---|
 | `kmac-podium.jpg` | Home hero, KMAC case page | 영규 upload `kmac1.jpg` | Other faces and the slide already blurred by 영규; cropped toward the podium |
 | `kmac-buses.jpg` | Home KMAC card, KMAC case page | 영규 upload `kmac3.HEIC` | Plates, bus company names, taxi, venue sign logo blurred; sky trimmed |
+| `kmac-session.jpg` | Home On site strip | 영규 upload `kmac6.HEIC` | All visible faces and a name badge blurred; ceiling trimmed |
 | `kmac-dining.jpg` | KMAC case page | 영규 upload `kmac4.png` | No people or logos |
 | `hr-presenting.jpg` | Home HR Academy card, HR Academy case page | 영규 upload `hr academy1.png` | Venue crest on the podium blurred; others shown from behind |
 | `hr-session.jpg` | HR Academy case page | 영규 upload `hr academy3.jpg` | Other faces already blurred by 영규 |
@@ -19,10 +20,13 @@ The script converts to JPEG, max 1600px on the long side.
 | `jimff-night.jpg` | Community case page | 영규 upload `jimfree3.heic` | Car plates blurred; cropped to 4:3 |
 | `jimff-timetable.jpg` | Community case page | 영규 upload `jimfree2.JPG` | Background truck blurred |
 
-Not used from the uploads: `kmac2.heic` (gift-brand boxes and a car plate fill the frame), `kmac5.png` (badge artwork carries the client program's design), `hr academy2.png` (group pose).
+| `hr-cohort.jpg` | Home On site strip | 영규 upload `hr academy2.png` | Others' faces already blurred by 영규 |
+| `volunteer-ceremony.jpg` | Home On site strip | 영규 upload `volunteer3.jpg` | Official's face blurred; others already blurred |
+
+Not used from the uploads: `kmac2.heic` (gift-brand boxes and a car plate fill the frame), `kmac5.png` (badge artwork carries the client program's design).
 
 ## Adding or swapping a photo
 
 Each home card and case page points at one file. To swap, overwrite the file with the same name. To use a new JIMFF or Irvine photo, add the file here, then change the `photo` key for that card in the page (home card image, and the `case-photos` figure on the case page). Keep a photo in one card only, so nothing repeats on the home page.
 
-Also not used: `volunteer1.JPG` (many children's faces, busy frame), `volunteer3.jpg` (appointment ceremony, an official's face), `jimfree1.heic` (staff badge with barcode), `jimfree4.heic` (scenery only).
+Also not used: `volunteer1.JPG` (many children's faces, busy frame), `jimfree1.heic` (staff badge with barcode), `jimfree4.heic` (scenery only).

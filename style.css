@@ -1042,6 +1042,41 @@ html[lang="ko"] .hero h1 {
   grid-template-columns: 1fr;
 }
 
+/* On site: photo strip with one-line captions */
+.field .sec-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.field .sec-head p {
+  font-size: var(--fs-body);
+  color: var(--ink-soft);
+  max-width: 640px;
+}
+.field-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.field-strip figure {
+  margin: 0;
+}
+.field-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--surface-tint);
+  cursor: zoom-in;
+}
+.field-strip figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
 /* Work cards: big photo on top, text below */
 .showcase-card {
   grid-template-columns: 1fr;
@@ -1130,6 +1165,10 @@ html[lang="ko"] .hero h1 {
     aspect-ratio: 4 / 3;
     max-height: none;
     object-position: 50% 15%;
+  }
+  .field-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   .showcase-visual,
   .showcase-visual.is-photo {
