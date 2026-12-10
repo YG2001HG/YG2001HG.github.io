@@ -2,9 +2,9 @@
   var d = document.documentElement;
   d.classList.add('js');
 
-  /* Auto-detect real photos in field-mosaic and case-study frames */
-  document.querySelectorAll('.photo-frame img, .work-media img').forEach(function (img) {
-    var box = img.closest('.photo-frame, .work-media');
+  /* Auto-detect real photos dropped into assets/photos/ inside showcase cards */
+  document.querySelectorAll('.showcase-visual > img.real-photo').forEach(function (img) {
+    var box = img.closest('.showcase-visual');
     if (!box) return;
     function show() {
       img.hidden = false;
@@ -22,7 +22,30 @@
     }
   });
 
-  /* Subtle reveal on scroll — never leaves above-the-fold hidden */
+  /* Auto-reveal the optional Field Photos gallery section ONLY when at least one real photo exists */
+  var stripWrap = document.querySelector('.photo-strip-wrap');
+  if (stripWrap) {
+    var loadedCount = 0;
+    stripWrap.querySelectorAll('.photo-card img').forEach(function (img) {
+      var card = img.closest('.photo-card');
+      function showCard() {
+        card.hidden = false;
+        loadedCount++;
+        stripWrap.hidden = false;
+      }
+      function hideCard() {
+        card.hidden = true;
+      }
+      img.addEventListener('load', showCard);
+      img.addEventListener('error', hideCard);
+      if (img.complete) {
+        if (img.naturalWidth > 0) showCard();
+        else hideCard();
+      }
+    });
+  }
+
+  /* Subtle reveal on scroll — above-the-fold stays immediately visible */
   var els = [].slice.call(document.querySelectorAll('.reveal'));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {
@@ -43,7 +66,7 @@
     });
   }
 
-  /* Lightbox for clickable photos & screenshots */
+  /* Lightbox for clickable screenshots & photos */
   var lightbox = document.createElement('div');
   lightbox.className = 'lightbox';
   lightbox.hidden = true;
@@ -73,7 +96,7 @@
     if (e.key === 'Escape') close();
   });
 
-  document.querySelectorAll('img.shot, .photo-frame img').forEach(function (img) {
+  document.querySelectorAll('img.shot, .photo-card img').forEach(function (img) {
     function trigger(e) {
       if (img.hidden) return;
       e.preventDefault();
