@@ -580,7 +580,7 @@ section {
 /* Bento Testimonials + Field Proof */
 .bento-feedback {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 .quote-card {
@@ -648,7 +648,7 @@ section {
   display: grid;
   grid-template-columns: 168px minmax(0, 1fr);
   gap: 24px;
-  padding: 18px 0;
+  padding: 13px 0;
   border-top: 1px solid var(--line);
 }
 .timeline li:first-child {
@@ -919,6 +919,229 @@ footer {
   border-top: 1px solid var(--line);
   font-size: var(--fs-sm);
   font-weight: 600;
+}
+
+/* Photo-led hero: copy left, field photo right */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 52px;
+  align-items: center;
+  padding: 56px 0 40px;
+}
+.hero h1 {
+  font-size: clamp(2.15rem, 4.2vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  margin: 0 0 22px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+html[lang="ko"] .hero h1 {
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+}
+.hero h1 .muted-span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.hero-photo {
+  margin: 0;
+}
+.hero-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 54% 50%;
+  border-radius: var(--radius-lg);
+  background: #1b1f1d;
+  cursor: zoom-in;
+}
+.hero-photo figcaption {
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Key numbers, set as plain type between hairlines */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts > div {
+  padding: 0 22px;
+  border-left: 1px solid var(--line);
+}
+.facts > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.facts dt {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--accent-deep);
+}
+.facts dd {
+  margin: 6px 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 0 28px;
+  }
+  .hero-photo img {
+    aspect-ratio: 3 / 2;
+    object-position: 50% 50%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 28px 0 24px;
+  }
+  .facts {
+    padding: 18px 0;
+  }
+  .facts > div {
+    padding: 0 14px;
+  }
+  .facts dt {
+    font-size: 1.5rem;
+  }
+  .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+.p-sec h2 .sec-when {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.case-main .steps {
+  grid-template-columns: 1fr;
+}
+
+/* Work cards: big photo on top, text below */
+.showcase-card {
+  grid-template-columns: 1fr;
+}
+.showcase-visual {
+  min-height: 0;
+  aspect-ratio: 2 / 1;
+}
+.showcase-visual.is-photo {
+  background: #1b1f1d;
+}
+.showcase-visual.stage-sage {
+  padding: 32px 12% 0;
+}
+.showcase-stack > .showcase-card:nth-child(2) img.real-photo {
+  object-position: 75% 60%;
+}
+.showcase-stack > .showcase-card:nth-child(4) img.real-photo {
+  object-position: 70% 0%;
+}
+.showcase-copy > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  column-gap: 44px;
+  align-items: start;
+}
+.showcase-copy > div:first-child > h3,
+.showcase-copy > div:first-child > .showcase-meta {
+  grid-column: 1;
+}
+.showcase-copy > div:first-child > p.desc {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* Case pages: text left, photos right (sticky) */
+.case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: 56px;
+  align-items: start;
+}
+.case-photos {
+  position: sticky;
+  top: 88px;
+  padding-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.case-photos figure {
+  margin: 0;
+}
+.case-photos img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--surface-tint);
+  cursor: zoom-in;
+}
+.case-photos figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.case-main .p-sec:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .case-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .case-photos {
+    position: static;
+    order: -1;
+    padding-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .case-photos img {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    object-position: 50% 15%;
+  }
+  .showcase-visual,
+  .showcase-visual.is-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .showcase-visual.stage-sage {
+    padding: 20px 20px 0;
+  }
+  .showcase-copy > div:first-child {
+    display: block;
+  }
 }
 
 /* Lightbox */

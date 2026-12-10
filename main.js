@@ -2,48 +2,13 @@
   var d = document.documentElement;
   d.classList.add('js');
 
-  /* Auto-detect real photos dropped into assets/photos/ inside showcase cards */
-  document.querySelectorAll('.showcase-visual > img.real-photo').forEach(function (img) {
-    var box = img.closest('.showcase-visual');
-    if (!box) return;
-    function show() {
-      img.hidden = false;
-      box.classList.add('has-photo');
-    }
-    function hide() {
-      img.hidden = true;
-      box.classList.remove('has-photo');
-    }
-    img.addEventListener('load', show);
-    img.addEventListener('error', hide);
-    if (img.complete) {
-      if (img.naturalWidth > 0) show();
-      else hide();
-    }
+  /* Optional field photos: a tile whose file is not there yet is removed, never shown empty */
+  document.querySelectorAll('img[data-optional]').forEach(function (img) {
+    var tile = img.closest('figure');
+    function drop() { if (tile) tile.hidden = true; }
+    img.addEventListener('error', drop);
+    if (img.complete && img.naturalWidth === 0) drop();
   });
-
-  /* Auto-reveal the optional Field Photos gallery section ONLY when at least one real photo exists */
-  var stripWrap = document.querySelector('.photo-strip-wrap');
-  if (stripWrap) {
-    var loadedCount = 0;
-    stripWrap.querySelectorAll('.photo-card img').forEach(function (img) {
-      var card = img.closest('.photo-card');
-      function showCard() {
-        card.hidden = false;
-        loadedCount++;
-        stripWrap.hidden = false;
-      }
-      function hideCard() {
-        card.hidden = true;
-      }
-      img.addEventListener('load', showCard);
-      img.addEventListener('error', hideCard);
-      if (img.complete) {
-        if (img.naturalWidth > 0) showCard();
-        else hideCard();
-      }
-    });
-  }
 
   /* Subtle reveal on scroll — above-the-fold stays immediately visible */
   var els = [].slice.call(document.querySelectorAll('.reveal'));
@@ -96,7 +61,7 @@
     if (e.key === 'Escape') close();
   });
 
-  document.querySelectorAll('img.shot, .photo-card img').forEach(function (img) {
+  document.querySelectorAll('img.shot, .hero-photo img, .case-photos img').forEach(function (img) {
     function trigger(e) {
       if (img.hidden) return;
       e.preventDefault();
@@ -108,4 +73,15 @@
       if (e.key === 'Enter' || e.key === ' ') trigger(e);
     });
   });
+})();
+
+// Case pages: keep the photo column sticky only when it fits the screen
+(function () {
+  var aside = document.querySelector('.case-photos');
+  if (!aside) return;
+  function fit() {
+    aside.style.position = aside.offsetHeight > window.innerHeight - 110 ? 'static' : '';
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
 })();

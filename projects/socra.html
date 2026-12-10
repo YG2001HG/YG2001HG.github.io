@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LearningMate: University AI Tutor: Yeonggyu Lee</title>
-<meta name="description" content="How professor and teaching-center interviews, a competing LXP audit, and cross-functional team alignment turned LearningMate into a live CTL-tested university pilot candidate.">
+<title>LearningMate, a university AI tutor: Yeonggyu Lee</title>
+<meta name="description" content="How interviews with professors and the teaching center changed what we built for LearningMate, a university AI tutor tested by CTL for 2027 pilot evaluation.">
 <link rel="alternate" hreflang="ko" href="../ko/projects/socra.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=swap">
-<link rel="stylesheet" href="../style.css?v=20261209-v3">
+<link rel="stylesheet" href="../style.css?v=20261210-v17">
 <script src="../main.js" defer></script>
 </head>
 <body>
@@ -18,8 +18,8 @@
   <div class="wrap">
     <a class="brand" href="../index.html">Yeonggyu Lee</a>
     <nav class="nav" aria-label="Main">
-      <a class="hide-sm" href="../index.html#feedback">Feedback</a>
       <a href="../index.html#work">Work</a>
+      <a class="hide-sm" href="../index.html#feedback">Feedback</a>
       <a class="hide-sm" href="../index.html#experience">Experience</a>
       <a href="../index.html#contact">Contact</a>
       <span class="lang" role="group" aria-label="Language"><span class="on" aria-current="true">EN</span><a href="../ko/projects/socra.html" hreflang="ko" lang="ko">KO</a></span>
@@ -29,84 +29,81 @@
 
 <main id="main">
   <div class="wrap">
-    <div class="crumb"><a href="../index.html#work">&larr; Back to all work</a></div>
+    <div class="crumb"><a href="../index.html#work">&larr; All work</a></div>
 
     <div class="p-hero">
-      <h1 class="reveal">LearningMate: University AI Tutor</h1>
+      <h1 class="reveal">LearningMate, a university AI tutor</h1>
       <ul class="p-meta reveal">
         <li><b>Role:</b> Product Manager</li>
         <li><b>Where:</b> Global PBL Program, Irvine, CA</li>
-        <li><b>Period:</b> Sep 2026-Present</li>
-        <li><b>Status:</b> Live production app tested by university CTL for 2027 pilot evaluation</li>
+        <li><b>When:</b> Sep 2026-Present</li>
+        <li><b>Status:</b> Tested by CTL for 2027 pilot evaluation</li>
       </ul>
-      <p class="p-lead reveal">We started out building a lecture-slide generator for professors. Interviews with 6 professors and the university's teaching center (CTL), paired with an audit of a competing campus LXP, exposed deeper gaps in student privacy and weekly classroom visibility. We pivoted the product around anonymous student Q&amp;A and next-week lesson updates.</p>
+      <p class="p-lead reveal">We set out to build a tool that writes lecture slides for professors. After talking to 6 professors and the university’s teaching center (CTL), we realized that wasn’t the problem. So we changed what we were building.</p>
     </div>
 
-    <div class="p-sec reveal">
-      <h2>How user discovery changed the product</h2>
-      <ol class="steps">
-        <li>
-          <h3>What we assumed</h3>
-          <p>Professors mainly needed AI to draft lecture slides from scratch.</p>
-        </li>
-        <li>
-          <h3>What we uncovered</h3>
-          <p>Six professors and CTL staff told us they already build on existing materials. Their real pain was not seeing where students got stuck until exams, grading written work, and compiling end-of-term CQI reports. Auditing a competing campus LXP also revealed student privacy risks from exposing real names and chat logs.</p>
-        </li>
-        <li>
-          <h3>How we pivoted</h3>
-          <p>We rebuilt around a closed weekly loop: course-grounded anonymous student Q&amp;A, weekly confusion summaries that feed next week's lesson updates, and automated CQI report drafting.</p>
-        </li>
-      </ol>
-    </div>
-
-    <div class="p-sec reveal">
-      <h2>Cross-functional alignment across three disciplines</h2>
-      <div class="two">
-        <div>
-          <h3>Bridging software, design, and engineering priorities</h3>
-          <ul class="p-list">
-            <li><strong>Shared decision logs &amp; pre-meeting briefs:</strong> Developers focused on database and caching stability, designers pushed for clean UI clarity, and engineering teammates pushed for formula accuracy. I brought these competing priorities into shared pre-meeting briefs and decision logs so the team agreed on clear pilot scope.</li>
-            <li><strong>Scope defense around real buyers:</strong> Treated CTL as the adoption decision-maker, prioritizing faculty time-savers (CQI helper, rubric grading, material updates) while cutting high-cost, low-impact features outside the pilot window.</li>
-            <li><strong>Live CTL test to production updates:</strong> Deployed a live web app across 4 sample college courses, ran hands-on testing with CTL staff, and shipped their 4 priority feedback items into production for 2027 pilot evaluation.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Course-grounded Q&amp;A &amp; testing I owned</h3>
-          <ul class="p-list">
-            <li><strong>Course-grounded answers:</strong> Answers draw from the syllabus, lecture slides, and attachments, explicitly flagging when a response uses general model knowledge instead.</li>
-            <li><strong>Real question stress-testing:</strong> Tested 20 to 40 real humanities and social-science questions, then partnered with engineering teammates to rewrite overly literal technical prompts into natural student questions.</li>
-            <li><strong>Trust guardrails:</strong> Added a transparency panel showing exactly what inputs go into the AI and cross-checked AI-generated quizzes across models.</li>
-          </ul>
-        </div>
+    <div class="case-grid">
+      <div class="case-main">
+        <div class="p-sec reveal">
+        <h2>What the interviews changed</h2>
+        <ol class="steps">
+          <li>
+            <h3>What we assumed</h3>
+            <p>Professors needed AI to draft lecture slides from scratch.</p>
+          </li>
+          <li>
+            <h3>What we heard</h3>
+            <p>Professors already reuse their own materials. What they struggle with is not knowing where students are stuck until the exam, grading written work, and putting together end-of-term course reports. Looking at a competing campus tool, we also saw it exposed students’ real names and chat logs.</p>
+          </li>
+          <li>
+            <h3>What we built instead</h3>
+            <p>A weekly loop: students ask questions anonymously and get answers based on the course, professors get a summary of what confused the class, and that feeds next week’s lesson. The app also drafts the end-of-term report.</p>
+          </li>
+        </ol>
       </div>
-    </div>
 
-    <div class="p-sec">
-      <h2 class="reveal">Product screens</h2>
-      <div class="shots">
-        <figure class="reveal">
+      <div class="p-sec reveal">
+        <h2>Keeping the team on one plan</h2>
+        <ul class="p-list">
+          <li>Developers cared most about database and caching stability, designers about a clean interface, and our engineering teammates about getting formulas right. I wrote short briefs before meetings and kept a decision log, so we agreed on what the pilot would include.</li>
+          <li>CTL decides whether the university adopts the app, so we put the features that save professors time first (report helper, rubric grading, material updates) and cut costly features that wouldn’t matter during the pilot.</li>
+          <li>We set the app up for 4 sample courses, tested it hands-on with CTL staff, and shipped the 4 changes they cared about most.</li>
+        </ul>
+      </div>
+
+      <div class="p-sec reveal">
+        <h2>Making answers trustworthy</h2>
+        <ul class="p-list">
+          <li>Answers come from the syllabus, slides and attachments, and the app says so when it falls back on general knowledge.</li>
+          <li>I tested it with 20 to 40 real humanities and social-science questions. Our test prompts were too technical, so I worked with the engineers to rewrite them the way students actually ask.</li>
+          <li>Added a panel that shows exactly what goes into the AI, and checked AI-made quizzes against more than one model.</li>
+        </ul>
+      </div>
+      </div>
+      <aside class="case-photos">
+        <figure>
           <img class="shot" src="../assets/socra-syllabus-ai-assistant.jpg" alt="Syllabus editor with an AI assistant panel on the right" loading="lazy" width="1280" height="729" tabindex="0">
-          <figcaption>Syllabus editor with an AI assistant panel flagging missing details before saving.</figcaption>
+          <figcaption>Syllabus editor. The assistant points out missing details before you save.</figcaption>
         </figure>
-        <figure class="reveal">
+        <figure>
           <img class="shot" src="../assets/socra-material-preview-chat.jpg" alt="Slide preview beside an AI chat panel" loading="lazy" width="1280" height="729" tabindex="0">
-          <figcaption>Course material preview paired with course-grounded AI assistance.</figcaption>
+          <figcaption>Course slides next to an assistant that answers from them.</figcaption>
         </figure>
-        <figure class="reveal">
+        <figure>
           <img class="shot" src="../assets/socra-quiz-review.jpg" alt="Professor reviewing AI-generated quiz questions before publishing" loading="lazy" width="1280" height="729" tabindex="0">
-          <figcaption>Professor quiz review screen with difficulty checks before publishing to students.</figcaption>
+          <figcaption>Professors review quiz questions and their difficulty before students see them.</figcaption>
         </figure>
-        <figure class="reveal">
+        <figure>
           <img class="shot" src="../assets/socra-team-project-ai-suggestions.jpg" alt="Assignment form beside an AI suggestion panel" loading="lazy" width="1280" height="729" tabindex="0">
-          <figcaption>Structured assignment drafting view alongside AI suggestions.</figcaption>
+          <figcaption>Drafting an assignment with suggestions on the side.</figcaption>
         </figure>
-      </div>
+      </aside>
     </div>
+
 
     <div class="pn">
-      <a href="people-ops.html">&larr; Previous: People Operations &amp; Facilitation</a>
-      <a href="../index.html#work">Back to all work &rarr;</a>
+      <a href="hr-academy.html">&larr; Previous: HR Academy operating team</a>
+      <a href="community.html">Next: Youth programs and festival operations &rarr;</a>
     </div>
   </div>
 </main>
