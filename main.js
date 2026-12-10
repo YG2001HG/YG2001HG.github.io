@@ -1,83 +1,88 @@
-(function(){
-  var d=document.documentElement;
+(function () {
+  var d = document.documentElement;
   d.classList.add('js');
 
-  document.querySelectorAll('.portrait img').forEach(function(img){
-    var box=img.closest('.portrait');
-    if(!box) return;
-    function ok(){
-      img.hidden=false;
-      box.classList.remove('is-placeholder');
+  /* Auto-detect real photos in field-mosaic and case-study frames */
+  document.querySelectorAll('.photo-frame img, .work-media img').forEach(function (img) {
+    var box = img.closest('.photo-frame, .work-media');
+    if (!box) return;
+    function show() {
+      img.hidden = false;
       box.classList.add('has-photo');
-      if(!img.getAttribute('alt')) img.setAttribute('alt', document.documentElement.lang==='ko' ? '이영규' : 'Yeonggyu Lee');
-      box.removeAttribute('role');
-      box.removeAttribute('aria-label');
     }
-    function miss(){
-      img.hidden=true;
-      img.removeAttribute('src');
-      box.classList.add('is-placeholder');
+    function hide() {
+      img.hidden = true;
       box.classList.remove('has-photo');
     }
-    img.addEventListener('load', ok);
-    img.addEventListener('error', miss);
-    if(img.complete){
-      if(img.naturalWidth>0) ok();
-      else miss();
+    img.addEventListener('load', show);
+    img.addEventListener('error', hide);
+    if (img.complete) {
+      if (img.naturalWidth > 0) show();
+      else hide();
     }
   });
 
-  var els=[].slice.call(document.querySelectorAll('.reveal'));
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  document.querySelectorAll('.stagger').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)})});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  els.forEach(function(e){io.observe(e)});
-})();
+  /* Subtle reveal on scroll — never leaves above-the-fold hidden */
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -2% 0px' });
+    els.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) el.classList.add('in');
+      else io.observe(el);
+    });
+  }
 
-(function(){
-  var shots=[].slice.call(document.querySelectorAll('img.shot'));
-  if(!shots.length) return;
+  /* Lightbox for clickable photos & screenshots */
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.hidden = true;
+  lightbox.tabIndex = -1;
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', d.lang === 'ko' ? '확대된 사진' : 'Expanded photo');
+  var pic = document.createElement('img');
+  lightbox.appendChild(pic);
+  document.body.appendChild(lightbox);
 
-  var box=document.createElement('div');
-  box.className='lightbox';
-  box.hidden=true;
-  box.tabIndex=-1;
-  box.setAttribute('role','dialog');
-  box.setAttribute('aria-modal','true');
-  box.setAttribute('aria-label', document.documentElement.lang==='ko' ? '확대된 화면' : 'Expanded screenshot');
-  var pic=document.createElement('img');
-  box.appendChild(pic);
-  document.body.appendChild(box);
-
-  function close(){
-    if(box.hidden) return;
-    box.hidden=true;
+  function close() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
     pic.removeAttribute('src');
-    pic.alt='';
-    document.body.style.overflow='';
+    pic.alt = '';
+    document.body.style.overflow = '';
   }
-  function open(src, alt){
-    pic.src=src;
-    pic.alt=alt||'';
-    box.hidden=false;
-    document.body.style.overflow='hidden';
+  function open(src, alt) {
+    pic.src = src;
+    pic.alt = alt || '';
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
   }
-
-  box.addEventListener('click', close);
-  document.addEventListener('keydown', function(e){
-    if(e.key==='Escape') close();
+  lightbox.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
   });
 
-  shots.forEach(function(img){
-    function go(e){
+  document.querySelectorAll('img.shot, .photo-frame img').forEach(function (img) {
+    function trigger(e) {
+      if (img.hidden) return;
       e.preventDefault();
       e.stopPropagation();
-      open(img.currentSrc||img.src, img.getAttribute('alt')||'');
+      open(img.currentSrc || img.src, img.getAttribute('alt') || '');
     }
-    img.addEventListener('click', go);
-    img.addEventListener('keydown', function(e){
-      if(e.key==='Enter'||e.key===' ') go(e);
+    img.addEventListener('click', trigger);
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') trigger(e);
     });
   });
 })();
