@@ -39,7 +39,7 @@
         <li><b>When:</b> Sep 2026–Present</li>
         <li><b>Status:</b> Currently being tested by CTL for a 2027 pilot</li>
       </ul>
-      <p class="p-lead reveal">We set out to build a tool that writes lecture slides for professors. After talking to 6 professors and the university’s teaching center (CTL), we realized that wasn’t the real problem: students held back questions when their names were visible, and professors didn’t know where students were stuck until the exam. So we changed what we were building.</p>
+      <p class="p-lead reveal">We set out to build a tool that drafts lecture slides for professors. After talking to 6 professors and the university’s teaching center (CTL), we saw where the real gap was: students used generic AI in isolated chats, and professors didn’t know where the class was stuck until the exam. So we rebuilt around a shared course space where professors and students pool course PDFs, questions, and AI answers—turning them into one continuous workflow from weekly Q&amp;A and lecture updates to assignment review and end-of-term reporting.</p>
     </div>
 
     <div class="case-grid">
@@ -53,11 +53,11 @@
           </li>
           <li>
             <h3>What we heard</h3>
-            <p>Professors already reuse their own materials. What they struggle with is not knowing where students are stuck until the exam, grading written answers, and writing end-of-term course reports. We also found that another university’s learning platform showed students’ real names in its chats.</p>
+            <p>Professors already reuse their own materials. What they struggle with is not knowing where students are stuck until the exam, grading written answers, and writing end-of-term course reports. On the student side, people either held back questions in class forums or used generic AI on their own, so none of those questions ever made it back to the course.</p>
           </li>
           <li>
             <h3>What we built instead</h3>
-            <p>A weekly loop: students ask questions anonymously and get answers based on the course, professors get a summary of what confused the class, and that feeds next week’s lesson. The app also drafts the end-of-term report.</p>
+            <p>Students ask LearningMate directly beside the week’s materials and escalate unresolved questions to the course Q&amp;A or professor. Professors answer similar questions together and fold the most confusing concepts into next week’s lesson. At the end of the term, the same records feed a draft of the course-improvement (CQI) report.</p>
           </li>
         </ol>
       </div>
@@ -67,7 +67,8 @@
         <ul class="p-list">
           <li>Developers cared most about database and caching stability, designers about a clean interface, and teammates from engineering majors about getting formulas right. I wrote short briefs before meetings and kept a decision log, so we settled early on what the pilot would include.</li>
           <li>CTL decides whether the university adopts the app, so we put the features that save professors time first (report helper, rubric grading, material updates) and pushed back features with high AI costs that the pilot didn’t need.</li>
-          <li>We set the app up for 4 sample courses, let CTL staff try it themselves, and made all 4 changes they asked for.</li>
+          <li>We set the app up with 4 sample courses so CTL staff could try it themselves, and folded their feedback into the product.</li>
+          <li>Set team workflow rules to clarify open questions before building and route database and UI changes through each owner, keeping the product moving in one consistent direction.</li>
         </ul>
       </div>
 
@@ -77,6 +78,16 @@
           <li>Answers come from the syllabus, slides and attachments, and the app says so when it falls back on general knowledge.</li>
           <li>I tested it with 20–40 real humanities and social-science questions. An engineering teammate pointed out that our test questions read like translations, so I rewrote them the way students actually ask.</li>
           <li>Designed a panel that shows exactly what goes into the AI, and a step where a second AI model double-checks generated quizzes.</li>
+        </ul>
+      </div>
+
+      <div class="p-sec reveal">
+        <h2>What we’re building next</h2>
+        <p>Looking across 15 edtech products showed why standalone quiz or summary generators struggle to retain users: products that last either fit into a school’s recurring course workflow or build a feedback loop around the instructor’s own materials and edits—and almost all existing study tools still treat AI as a solo student app. Building on LearningMate’s shared course space, we are working on three concrete next steps:</p>
+        <ul class="p-list">
+          <li><strong>Instructor review and approval loop (in progress):</strong> AI-generated material summaries and feedback go through professor review and edits before students see them, so instructor-approved context compounds across the semester.</li>
+          <li><strong>One connected loop from Q&amp;A to assignment review (in progress):</strong> Bringing weekly material questions, study cards, and individual assignment submission and review into one course workspace so comprehension gaps feed directly into next week’s lesson and end-of-term CQI evidence.</li>
+          <li><strong>Ready for weekly campus use in a 2027 pilot:</strong> Refining invite-code course onboarding and a split course-list plus course-tutor workspace, folding in CTL test feedback to validate an end-to-end semester workflow from week one through CQI reporting.</li>
         </ul>
       </div>
       </div>
