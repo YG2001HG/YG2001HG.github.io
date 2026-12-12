@@ -61,7 +61,7 @@
     if (e.key === 'Escape') close();
   });
 
-  document.querySelectorAll('img.shot, .hero-photo img, .case-photos img, .field-strip img').forEach(function (img) {
+  document.querySelectorAll('img.shot, .hero-photo img, .case-photos img, .field-strip img, .case-map img, .case-gallery img').forEach(function (img) {
     function trigger(e) {
       if (img.hidden) return;
       e.preventDefault();

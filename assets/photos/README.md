@@ -23,6 +23,10 @@ The script converts to JPEG, max 1600px on the long side.
 | `hr-cohort.jpg` | Home On site strip | 영규 upload `hr academy2.png` | Others' faces already blurred by 영규 |
 | `volunteer-ceremony.jpg` | Home On site strip | 영규 upload `volunteer3.jpg` | Official's face blurred; others already blurred |
 
+| `kmac-lobby.jpg` | KMAC case page | 영규 upload (lobby) | Ceiling cropped; small desk sign removed; no other people |
+| `kmac-auditorium.jpg` | KMAC case page | 영규 upload | Projection slide and a few side-facing faces softly blurred (feathered Gaussian) |
+| `kmac-hall.jpg` | KMAC case page | 영규 upload | Projection screen and the front audience area softly blurred (feathered Gaussian) |
+
 Not used from the uploads: `kmac2.heic` (gift-brand boxes and a car plate fill the frame), `kmac5.png` (badge artwork carries the client program's design).
 
 ## Adding or swapping a photo
