@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LearningMate, a university AI tutor | Yeonggyu Lee</title>
-<meta name="description" content="How interviews with professors and the teaching center changed what we built for LearningMate, a university AI tutor being tested by CTL for a 2027 pilot.">
+<title>LearningMate, a university learning agent | Yeonggyu Lee</title>
+<meta name="description" content="How interviews with 6 professors and the teaching center (CTL), research on student AI privacy, and team workflow changes shaped LearningMate, a university learning agent being tested by CTL ahead of a 2027 pilot evaluation.">
 <link rel="alternate" hreflang="ko" href="../ko/projects/socra.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,63 +32,33 @@
     <div class="crumb"><a href="../index.html#work">&larr; All work</a></div>
 
     <div class="p-hero">
-      <h1 class="reveal">LearningMate, a university AI tutor</h1>
+      <h1 class="reveal">LearningMate, a university learning agent</h1>
       <ul class="p-meta reveal">
-        <li><b>Role:</b> Product Manager</li>
+        <li><b>Role:</b> Product Manager (4-person team)</li>
         <li><b>Where:</b> Global PBL Program, Irvine, CA</li>
         <li><b>When:</b> Sep 2026–Present</li>
-        <li><b>Status:</b> Currently being tested by CTL for a 2027 pilot</li>
+        <li><b>Status:</b> Being tested by the Center for Teaching and Learning (CTL) ahead of a 2027 pilot evaluation</li>
       </ul>
-      <p class="p-lead reveal">We set out to build a tool that drafts lecture slides for professors. After talking to 6 professors and the university’s teaching center (CTL), we saw where the real gap was: students used generic AI in isolated chats, and professors didn’t know where the class was stuck until the exam. So we rebuilt around a shared course space where professors and students pool course PDFs, questions, and AI answers—turning them into one continuous workflow from weekly Q&amp;A and lecture updates to assignment review and end-of-term reporting.</p>
+      <p class="p-lead reveal">A university course learning agent that reads the lecture materials alongside students and prepares the next step for both students and professors. I proposed reaching out directly to the Center for Teaching and Learning (CTL), the office that supports instruction and decides on campus adoption, and we are now testing the product with them.</p>
     </div>
 
     <div class="case-grid">
       <div class="case-main">
         <div class="p-sec reveal">
-        <h2>What the interviews changed</h2>
-        <ol class="steps">
-          <li>
-            <h3>What we assumed</h3>
-            <p>Professors needed AI to draft lecture slides from scratch.</p>
-          </li>
-          <li>
-            <h3>What we heard</h3>
-            <p>Professors already reuse their own materials. What they struggle with is not knowing where students are stuck until the exam, grading written answers, and writing end-of-term course reports. On the student side, people either held back questions in class forums or used generic AI on their own, so none of those questions ever made it back to the course.</p>
-          </li>
-          <li>
-            <h3>What we built instead</h3>
-            <p>Students ask LearningMate directly beside the week’s materials and escalate unresolved questions to the course Q&amp;A or professor. Professors answer similar questions together and fold the most confusing concepts into next week’s lesson. At the end of the term, the same records feed a draft of the course-improvement (CQI) report.</p>
-          </li>
-        </ol>
+        <h2>1. Finding product direction through real user research</h2>
+        <p>We started by planning a lecture slide generator based on existing tools. After interviewing 6 professors and the Center for Teaching and Learning (CTL), we found that what professors actually struggled with was not making slides, but not knowing where students were stuck until exams and writing end-of-term course improvement reports. That showed me that meeting real users and drawing out their honest pain points brings insights that assumptions and market benchmarks miss. We reprioritized around a learning agent that connects student questions, missed quiz items, and assignment context to improve the course experience for both sides. As students study, the system naturally surfaces where they get stuck, and those records feed directly into a professor’s next class preparation and end-of-term course improvement reports.</p>
       </div>
 
-      <div class="p-sec reveal">
-        <h2>Keeping the team on one plan</h2>
-        <ul class="p-list">
-          <li>Developers cared most about database and caching stability, designers about a clean interface, and teammates from engineering majors about getting formulas right. I wrote short briefs before meetings and kept a decision log, so we settled early on what the pilot would include.</li>
-          <li>CTL decides whether the university adopts the app, so we put the features that save professors time first (report helper, rubric grading, material updates) and pushed back features with high AI costs that the pilot didn’t need.</li>
-          <li>We set the app up with 4 sample courses so CTL staff could try it themselves, and folded their feedback into the product.</li>
-          <li>Set team workflow rules to clarify open questions before building and route database and UI changes through each owner, keeping the product moving in one consistent direction.</li>
-        </ul>
+        <div class="p-sec reveal">
+        <h2>2. Designing a student user flow that treats AI chat as a private space</h2>
+        <p>While researching and trying competing services myself, I wondered whether students would feel comfortable asking questions if their raw AI chats were sent straight to professors. Looking through academic papers, Reddit, and university communities confirmed that students treat AI chat as a private space. Because getting students to ask questions in the first place matters most, we needed to keep raw conversations from going directly to instructors. I designed a flow where the agent turns a student’s chat into a clean question draft that the student can edit before posting or submit anonymously. I also pushed to hide comprehension indicators, stop routing student problems straight to professors, and move answer ratings to the admin view. To avoid breaking study flow, we moved the chat panel from the bottom to the right side of the screen.</p>
       </div>
 
-      <div class="p-sec reveal">
-        <h2>Making answers trustworthy</h2>
-        <ul class="p-list">
-          <li>Answers come from the syllabus, slides and attachments, and the app says so when it falls back on general knowledge.</li>
-          <li>I tested it with 20–40 real humanities and social-science questions. An engineering teammate pointed out that our test questions read like translations, so I rewrote them the way students actually ask.</li>
-          <li>Designed a panel that shows exactly what goes into the AI, and a step where a second AI model double-checks generated quizzes.</li>
-        </ul>
+        <div class="p-sec reveal">
+        <h2>3. Moving from fixing things alone to listening and collaborating as a team</h2>
+        <p>Early on, as AI coding tools sped up development, the four of us moved on different priorities and lost a shared direction. Finding it awkward to give direct feedback, I tried to fix issues on my own, which caused us to miss each other’s progress. Seeing that speed means little unless the whole team shares the same picture, I called a team meeting to realign our standards and expectations. Guided by the lesson that listening to teammates and aligning on direction comes first, we set up pre-meeting briefs, decision logs, and role-based review standards, and we continue refining how we work together.</p>
       </div>
 
-      <div class="p-sec reveal">
-        <h2>What we’re building next</h2>
-        <p>Most existing study tools still treat AI as a solo student app. Building on LearningMate’s shared course space and its fit with a university’s recurring course workflow, we are working on two concrete next steps:</p>
-        <ul class="p-list">
-          <li><strong>One connected loop from Q&amp;A to assignment review (in progress):</strong> Bringing weekly material questions, study cards, and individual assignment submission and review into one course workspace so comprehension gaps feed directly into next week’s lesson and end-of-term CQI evidence.</li>
-          <li><strong>Ready for weekly campus use in a 2027 pilot:</strong> Refining invite-code course onboarding and a split course-list plus course-tutor workspace, folding in CTL test feedback to validate an end-to-end semester workflow from week one through CQI reporting.</li>
-        </ul>
-      </div>
       </div>
       <aside class="case-photos">
         <figure>
