@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LearningMate, University AI Learning Agent | Yeonggyu Lee</title>
-<meta name="description" content="How interviews with 6 professors and the Center for Teaching and Learning (CTL), research on student AI privacy, and team workflow changes shaped LearningMate, a university AI learning agent being tested by CTL ahead of a 2027 pilot evaluation.">
+<title>LearningMate, a university AI learning assistant | Yeonggyu Lee</title>
+<meta name="description" content="Learning experience design, student and instructor research, and LLM cost & token strategy for LearningMate, a university AI learning assistant under review for a university pilot.">
 <link rel="alternate" hreflang="ko" href="../ko/projects/socra.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,34 +32,65 @@
     <div class="crumb"><a href="../index.html#work">&larr; All work</a></div>
 
     <div class="p-hero">
-      <h1 class="reveal">LearningMate, University AI Learning Agent</h1>
+      <h1 class="reveal">LearningMate, a university AI learning assistant</h1>
       <ul class="p-meta reveal">
-        <li><b>Role:</b> Product Manager (4-person team)</li>
+        <li><b>Role:</b> Learning Experience Design &amp; Research (with one developer)</li>
         <li><b>Where:</b> Global PBL Program, Irvine, CA</li>
         <li><b>When:</b> Sep 2026–Present</li>
-        <li><b>Status:</b> Being tested by the Center for Teaching and Learning (CTL) ahead of a 2027 pilot evaluation</li>
+        <li><b>Status:</b> Under review for a university pilot</li>
       </ul>
-      <p class="p-lead reveal">A university AI learning agent that reads the lecture materials alongside students and prepares the next step for both students and professors. I proposed reaching out directly to the Center for Teaching and Learning (CTL), the office that supports instruction and decides on campus adoption, and we are now testing the product with them.</p>
+      <p class="p-lead reveal">We started by assuming professors needed AI to draft lecture slides. After interviewing students, professors, and the university’s teaching center, we saw the real gap: students used generic AI in isolated chats and hesitated to ask basic questions in class, while professors didn’t know where students were stuck until the exam. So we redesigned LearningMate as a shared LMS course assistant that answers from course materials and surfaces sticking points for instructors.</p>
     </div>
 
     <div class="case-grid">
       <div class="case-main">
         <div class="p-sec reveal">
-        <h2>1. Finding product direction through real user research</h2>
-        <p>We started by planning a lecture slide generator based on existing tools. After interviewing 6 professors and the Center for Teaching and Learning (CTL), we found that what professors actually struggled with was not making slides, but not knowing where students were stuck until exams and writing end-of-term course improvement reports. That showed me that meeting real users and drawing out their honest pain points brings insights that assumptions and market benchmarks miss. We reprioritized around a learning agent that connects student questions, missed quiz items, and assignment context to improve the course experience for both sides. As students study, the system naturally surfaces where they get stuck, and those records feed directly into a professor’s next class preparation and end-of-term course improvement reports.</p>
-      </div>
+          <h2>What learner &amp; instructor interviews changed</h2>
+          <ol class="steps">
+            <li>
+              <h3>What we assumed</h3>
+              <p>Instructors needed AI to draft lecture slides from scratch, and students simply wanted instant answers.</p>
+            </li>
+            <li>
+              <h3>What we heard</h3>
+              <p>Students told us that answer-first AI replies were hard to recall in exams, and that basic questions felt hardest to ask under their real names. On the instructor side, professors already had their own slides—what they lacked was visibility into where students got stuck during the week, plus help with repetitive grading and end-of-term CQI reports.</p>
+            </li>
+            <li>
+              <h3>What we designed instead</h3>
+              <p>A shared university LMS course space where students ask questions directly beside weekly materials, receive step-by-step hints instead of immediate answers, and review mistakes privately—while aggregated sticking points flow into an instructor view for next week’s class and CQI reporting.</p>
+            </li>
+          </ol>
+        </div>
 
         <div class="p-sec reveal">
-        <h2>2. Designing a student user flow that treats AI chat as a private space</h2>
-        <p>While researching and trying competing services myself, I wondered whether students would feel comfortable asking questions if their raw AI chats were sent straight to professors. Looking through academic papers, Reddit, and university communities confirmed that students treat AI chat as a private space. Because getting students to ask questions in the first place matters most, we needed to keep raw conversations from going directly to instructors. I designed a flow where the agent turns a student’s chat into a clean question draft that the student can edit before posting or submit anonymously. I also pushed to hide comprehension indicators, stop routing student problems straight to professors, and move answer ratings to the admin view. To avoid breaking study flow, we moved the chat panel from the bottom to the right side of the screen.</p>
-      </div>
+          <h2>Core learning experience design</h2>
+          <ul class="p-list">
+            <li><strong>Step-by-step hints:</strong> Replaced answer-first replies with one-step-at-a-time hint flows after student interviews found immediate answers hard to recall in exams; co-wrote turn-by-turn instructional scenarios with the developer.</li>
+            <li><strong>Anonymous questions &amp; mistake review:</strong> Planned anonymous Q&amp;A and personal mistake review so students could ask foundational questions without hesitation and revisit concepts they missed.</li>
+            <li><strong>Instructor view of sticking points:</strong> Designed and QA-tested an instructor view shaped by instructor feedback, clustering frequent questions and weak spots so professors can address them before exams.</li>
+            <li><strong>Grounded answers:</strong> Responses draw from the syllabus, slides, and course attachments first, clearly flagging when the assistant falls back on general knowledge.</li>
+          </ul>
+        </div>
 
         <div class="p-sec reveal">
-        <h2>3. Moving from fixing things alone to listening and collaborating as a team</h2>
-        <p>Early on, as AI coding tools sped up development, the four of us moved on different priorities and lost a shared direction. Finding it awkward to give direct feedback, I tried to fix issues on my own, which caused us to miss each other’s progress. Seeing that speed means little unless the whole team shares the same picture, I called a team meeting to realign our standards and expectations. Guided by the lesson that listening to teammates and aligning on direction comes first, we set up pre-meeting briefs, decision logs, and role-based review standards, and we continue refining how we work together.</p>
+          <h2>LLM cost &amp; token strategy</h2>
+          <p>Even a helpful learning tool gets dropped if operating costs aren’t sustainable for a full university semester. I defined a multi-tier cost-control spec to protect answer quality within university budgets:</p>
+          <ul class="p-list">
+            <li><strong>Multi-tier model routing:</strong> Offloaded routine student Q&amp;A to lighter, lower-cost models while reserving frontier models for complex instructor reports and weekly synthesis.</li>
+            <li><strong>Response caching &amp; rule-first logic:</strong> Cached answers for repeated student questions and handled simple checks with deterministic rules before calling an LLM.</li>
+            <li><strong>Daily usage caps:</strong> Added per-day usage guardrails so semester-long campus use stays predictable and affordable without degrading learning quality.</li>
+          </ul>
+        </div>
+
+        <div class="p-sec reveal">
+          <h2>Quality checks &amp; pilot readiness</h2>
+          <ul class="p-list">
+            <li><strong>Realistic student testing:</strong> Tested the assistant with 20–40 humanities and social-science questions, rewriting early prompts that sounded stiff or translated so they matched how students actually ask.</li>
+            <li><strong>Under review for a university pilot:</strong> Refining the end-to-end course workflow—from week-one Q&amp;A and mistake review to end-of-term CQI evidence—as the project undergoes pilot review.</li>
+          </ul>
+        </div>
       </div>
 
-      </div>
       <aside class="case-photos">
         <figure>
           <img class="shot" src="../assets/socra-syllabus-ai-assistant.jpg" alt="Syllabus editor with an AI assistant panel on the right" loading="lazy" width="1280" height="729" tabindex="0">
@@ -71,7 +102,7 @@
         </figure>
         <figure>
           <img class="shot" src="../assets/socra-quiz-review.jpg" alt="Professor reviewing AI-generated quiz questions before publishing" loading="lazy" width="1280" height="729" tabindex="0">
-          <figcaption>Professors review quiz questions and their difficulty before students see them</figcaption>
+          <figcaption>Instructors review quiz questions and sticking points before publishing</figcaption>
         </figure>
         <figure>
           <img class="shot" src="../assets/socra-team-project-ai-suggestions.jpg" alt="Assignment form beside an AI suggestion panel" loading="lazy" width="1280" height="729" tabindex="0">
@@ -80,10 +111,9 @@
       </aside>
     </div>
 
-
     <div class="pn">
-      <a href="hr-academy.html">&larr; Previous: HR Academy operations team</a>
-      <a href="community.html">Next: Youth programs and festival operations &rarr;</a>
+      <a href="kmac.html">&larr; Previous: KMAC corporate training</a>
+      <a href="hr-academy.html">Next: Next-Generation HR Academy &rarr;</a>
     </div>
   </div>
 </main>
@@ -92,7 +122,7 @@
   <div class="wrap">
     <div class="foot">
       <span>Yeonggyu Lee · Kookmin University (Sociology and Psychology, Expected Aug 2027)</span>
-      <span>Irvine, CA · Available Jan–Aug 2027 (J-1, no employer visa sponsorship required)</span>
+      <span>Irvine, CA · Available Jan–Aug 2027 · J-1 via program sponsor</span>
     </div>
   </div>
 </footer>
