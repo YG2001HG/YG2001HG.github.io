@@ -10,6 +10,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../style.css?v=20261211-v19">
+<style>
+.demo-section { margin: 28px 0 40px; }
+.demo-section h2 { font-size: 1.15rem; margin: 0 0 14px; }
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.demo-card { background: #fff; border: 1px solid rgba(17,17,17,.09); border-radius: 14px; overflow: hidden; margin: 0; }
+.demo-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.demo-card figcaption { padding: 12px 14px; font-size: .9rem; line-height: 1.45; color: #444; }
+.demo-card figcaption strong { display: block; color: #111; font-weight: 600; margin-bottom: 2px; }
+@media (max-width: 760px) { .demo-grid { grid-template-columns: 1fr; } }
+</style>
 <script src="../../main.js?v=20261211-v19" defer></script>
 </head>
 <body>
@@ -41,6 +51,30 @@
       </ul>
       <p class="p-lead reveal">처음에는 교수님이 강의 슬라이드를 만드는 도구로 시작했습니다. 하지만 학생·교수·교수학습센터와 인터뷰해 보니 진짜 문제는 따로 있었습니다. 학생은 일반 AI와 혼자 묻고 답하다 시험 때 기억하지 못하거나 기초 질문을 망설였고, 교수님은 학생들이 어디서 막히는지 시험 전까지 알기 어려웠습니다. 그래서 강의자료 기반으로 답하고 교수자에게 막히는 지점을 보여 주는 대학 LMS 과목용 AI 학습 도우미로 방향을 바꿨습니다.</p>
     </div>
+
+    <section class="demo-section reveal" aria-label="제품 데모 영상">
+      <h2>제품 데모 영상</h2>
+      <div class="demo-grid">
+        <figure class="demo-card">
+          <video controls playsinline preload="metadata" poster="../../assets/videos/learningmate-student-poster.jpg">
+            <source src="../../assets/videos/learningmate-student-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong>학생편 (1분 24초)</strong>
+            강의자료 옆에서 질문하고, 틀린 퀴즈에 단계별 힌트를 받으며 과제 피드백까지 이어 가는 흐름입니다.
+          </figcaption>
+        </figure>
+        <figure class="demo-card">
+          <video controls playsinline preload="metadata" poster="../../assets/videos/learningmate-instructor-poster.jpg">
+            <source src="../../assets/videos/learningmate-instructor-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong>교수편 (1분 19초)</strong>
+            홈 화면에서 비슷한 질문과 퀴즈 막힘 지점을 모아 보고, 학기 말 CQI 보고서 초안까지 만드는 흐름입니다.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
     <div class="case-grid">
       <div class="case-main">

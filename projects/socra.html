@@ -10,6 +10,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=swap">
 <link rel="stylesheet" href="../style.css?v=20261211-v19">
+<style>
+.demo-section { margin: 28px 0 40px; }
+.demo-section h2 { font-size: 1.15rem; margin: 0 0 14px; }
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.demo-card { background: #fff; border: 1px solid rgba(17,17,17,.09); border-radius: 14px; overflow: hidden; margin: 0; }
+.demo-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.demo-card figcaption { padding: 12px 14px; font-size: .9rem; line-height: 1.45; color: #444; }
+.demo-card figcaption strong { display: block; color: #111; font-weight: 600; margin-bottom: 2px; }
+@media (max-width: 760px) { .demo-grid { grid-template-columns: 1fr; } }
+</style>
 <script src="../main.js?v=20261211-v19" defer></script>
 </head>
 <body>
@@ -41,6 +51,30 @@
       </ul>
       <p class="p-lead reveal">We started by assuming professors needed AI to draft lecture slides. After interviewing students, professors, and the university’s teaching center, we saw the real gap: students used generic AI in isolated chats and hesitated to ask basic questions in class, while professors didn’t know where students were stuck until the exam. So we redesigned LearningMate as a shared LMS course assistant that answers from course materials and surfaces sticking points for instructors.</p>
     </div>
+
+    <section class="demo-section reveal" aria-label="Product demo videos">
+      <h2>Product walkthroughs (Korean UI)</h2>
+      <div class="demo-grid">
+        <figure class="demo-card">
+          <video controls playsinline preload="metadata" poster="../assets/videos/learningmate-student-poster.jpg">
+            <source src="../assets/videos/learningmate-student-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong>Student flow (1m 24s)</strong>
+            Asking questions beside course slides, getting step-by-step hints on missed quiz items, and reviewing assignments.
+          </figcaption>
+        </figure>
+        <figure class="demo-card">
+          <video controls playsinline preload="metadata" poster="../assets/videos/learningmate-instructor-poster.jpg">
+            <source src="../assets/videos/learningmate-instructor-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong>Instructor flow (1m 19s)</strong>
+            Seeing clustered student questions and quiz sticking points on the home dashboard, plus drafting end-of-term CQI reports.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
     <div class="case-grid">
       <div class="case-main">
